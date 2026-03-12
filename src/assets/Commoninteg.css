@@ -1,0 +1,283 @@
+/* ==========================================================================
+   INTEGRATED DESIGN SYSTEM — Commoninteg.css
+   All tokens now driven by Pinia store via CSS variables on #app.
+   These overrides ensure legacy intg- classes still work with new tokens.
+   ========================================================================== */
+
+/* ── Google Fonts ────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ── Base reset ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+
+body {
+  font-family: 'Sora', 'DM Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background: var(--bg, #09101f);
+  color: var(--text, #eef2f7);
+  margin: 0;
+  line-height: 1.55;
+  height: 100%;
+  transition: background var(--tr, .22s), color var(--tr, .22s);
+  -webkit-font-smoothing: antialiased;
+}
+ 
+:root {
+  --intg-z-hide:    -1;
+  --intg-z-base:     1;
+  --intg-z-nav:    100;
+  --intg-z-header: 200;
+  --intg-z-fab:    300;
+  --intg-z-overlay:400;
+  --intg-z-panel:  500;
+  --intg-z-tooltip:600;
+  --intg-radius: 10px;
+    --font-size-base: 16px;
+
+}
+html {
+  font-size: var(--font-size-base);   /* controlled by store */
+  height: 100%;
+}
+
+ 
+.intg-app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.intg-sidebar {
+  width: var(--sidebar-w, 240px);
+  flex-shrink: 0;
+  transition: width var(--tr);
+  overflow: hidden;
+}
+
+.intg-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--pad, 24px);
+  background: var(--bg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar) transparent;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.intg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--intg-radius);
+  font-weight: 700;
+  font-size: 0.875rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--intg-transition, var(--tr));
+  gap: 0.5rem;
+  font-family: inherit;
+  white-space: nowrap;
+  user-select: none;
+}
+.intg-btn:active  { transform: scale(0.97); }
+.intg-btn:disabled{ opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.intg-btn-primary {
+  background: var(--intg-accent, var(--accent));
+  color: #fff;
+  box-shadow: 0 2px 8px var(--intg-accent-soft, var(--accent-soft));
+}
+.intg-btn-primary:hover {
+  background: var(--intg-accent-dark, var(--accent-dark));
+  box-shadow: 0 4px 16px var(--intg-accent-glow, var(--accent-glow));
+}
+
+.intg-btn-secondary {
+  background: var(--intg-surface2, var(--surface2));
+  color: var(--intg-text, var(--text));
+  border-color: var(--intg-border, var(--border));
+}
+.intg-btn-secondary:hover {
+  background: var(--intg-hover, var(--hover));
+  border-color: var(--intg-text-muted, var(--text-muted));
+}
+
+.intg-btn-danger {
+  background: var(--intg-red-soft, var(--red-soft));
+  color: var(--intg-red, var(--red));
+}
+.intg-btn-danger:hover {
+  background: var(--intg-red, var(--red));
+  color: #fff;
+}
+
+.intg-btn-outline {
+  background: transparent;
+  border-color: var(--intg-border, var(--border));
+  color: var(--intg-text, var(--text));
+}
+.intg-btn-outline:hover {
+  border-color: var(--intg-accent, var(--accent));
+  color: var(--intg-accent, var(--accent));
+  background: var(--intg-accent-soft, var(--accent-soft));
+}
+
+/* ── Badges & Tags ───────────────────────────────────────────────────────── */
+.intg-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  gap: 4px;
+}
+.intg-tag-primary { background: var(--intg-accent-soft, var(--accent-soft)); color: var(--intg-accent, var(--accent)); }
+.intg-tag-success { background: var(--intg-green-soft, var(--green-soft)); color: var(--intg-green, var(--green)); }
+.intg-tag-warning { background: var(--intg-amber-soft, var(--amber-soft)); color: var(--intg-amber, var(--amber)); }
+.intg-tag-danger  { background: var(--intg-red-soft, var(--red-soft)); color: var(--intg-red, var(--red)); }
+.intg-tag-purple  { background: var(--intg-purple-soft, var(--purple-soft)); color: var(--intg-purple, var(--purple)); }
+
+/* ── Inputs & Selects ────────────────────────────────────────────────────── */
+.intg-input, .intg-select, .intg-textarea {
+  width: 100%;
+  background: var(--intg-surface, var(--surface));
+  border: 1px solid var(--intg-border, var(--border));
+  padding: 0.65rem 1rem;
+  border-radius: var(--intg-radius);
+  color: var(--intg-text, var(--text));
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: all var(--intg-transition, var(--tr));
+  outline: none;
+}
+.intg-input:focus, .intg-select:focus {
+  border-color: var(--intg-accent, var(--accent));
+  box-shadow: 0 0 0 3px var(--intg-accent-soft, var(--accent-soft));
+}
+.intg-input::placeholder { color: var(--intg-text-muted, var(--text-muted)); opacity: 0.6; }
+
+/* ── Cards ───────────────────────────────────────────────────────────────── */
+.intg-card {
+  background: var(--intg-surface, var(--surface));
+  border: 1px solid var(--intg-border, var(--border));
+  border-radius: 14px;
+  padding: var(--pad, 20px);
+  transition: box-shadow var(--tr);
+}
+.intg-card:hover { box-shadow: var(--sh-sm); }
+
+/* ── Table ───────────────────────────────────────────────────────────────── */
+.intg-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--intg-surface, var(--surface));
+  color: var(--intg-text2, var(--text2));
+  font-size: 0.875rem;
+}
+.intg-table th, .intg-table td {
+  padding: 0.7rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--intg-border, var(--border));
+}
+.intg-table th {
+  background: var(--intg-surface2, var(--surface2));
+  font-weight: 800;
+  color: var(--intg-text-muted, var(--text-muted));
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.75rem;
+}
+.intg-table tbody tr:hover { background: var(--intg-hover, var(--hover)); }
+
+/* ── Typography ──────────────────────────────────────────────────────────── */
+.intg-h1, .intg-h2, .intg-h3, .intg-h4 {
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  font-family: 'Sora', sans-serif;
+}
+.intg-h1 { font-size: 2.2rem; }
+.intg-h2 { font-size: 1.75rem; }
+.intg-h3 { font-size: 1.35rem; }
+.intg-h4 { font-size: 1.1rem; }
+.intg-body-sm { font-size: 0.825rem; color: var(--text-muted); }
+
+/* ── Utility classes ─────────────────────────────────────────────────────── */
+.intg-flex            { display: flex; }
+.intg-flex-col        { flex-direction: column; }
+.intg-items-center    { align-items: center; }
+.intg-justify-between { justify-content: space-between; }
+.intg-gap-2           { gap: 0.5rem; }
+.intg-gap-4           { gap: 1rem; }
+.intg-gap-6           { gap: 1.5rem; }
+.intg-grid            { display: grid; gap: 1rem; }
+.intg-cols-2          { grid-template-columns: repeat(2, 1fr); }
+.intg-cols-3          { grid-template-columns: repeat(3, 1fr); }
+.intg-cols-4          { grid-template-columns: repeat(4, 1fr); }
+.intg-text-success    { color: var(--green); }
+.intg-text-danger     { color: var(--red); }
+.intg-text-warning    { color: var(--amber); }
+.intg-text-muted      { color: var(--text-muted); }
+.flex-wrap            { flex-wrap: wrap; }
+
+/* ── Modals & Overlays ───────────────────────────────────────────────────── */
+.intg-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: var(--intg-z-overlay);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+  animation: intg-fade-in 0.2s ease-out;
+}
+.intg-modal {
+  background: var(--surface);
+  border-radius: 16px;
+  width: 100%; max-width: 520px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: intg-slide-up 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 1px solid var(--border);
+}
+.intg-modal-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.intg-modal-body   { padding: 1.5rem; }
+.intg-modal-footer { padding: 1rem 1.5rem; background: var(--surface2); border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 0.75rem; }
+
+/* ── Skeleton ────────────────────────────────────────────────────────────── */
+.intg-skeleton {
+  background: linear-gradient(90deg, var(--hover) 25%, var(--border) 50%, var(--hover) 75%);
+  background-size: 200% 100%;
+  animation: intg-skeleton 1.5s infinite linear;
+  border-radius: 6px;
+}
+
+/* ── Animations ──────────────────────────────────────────────────────────── */
+@keyframes intg-fade-in    { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intg-slide-up   { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes intg-skeleton   { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .intg-main     { padding: 1rem; }
+  .intg-grid     { grid-template-columns: 1fr !important; }
+  .intg-cols-2, .intg-cols-3, .intg-cols-4 { grid-template-columns: 1fr; }
+  .intg-hide-mobile { display: none !important; }
+}
+@media (max-width: 480px) {
+  .intg-btn { width: 100%; }
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar, rgba(255,255,255,.08)); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-soft); }

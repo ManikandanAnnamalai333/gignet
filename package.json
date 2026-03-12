@@ -1,0 +1,26 @@
+{
+  "name": "enterprise-ui",
+  "version": "1.0.0",
+  "description": "Integrated Enterprise OS — Vue 3 UI",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "ag-grid-community": "^35.1.0",
+    "ag-grid-vue3": "^35.1.0",
+    "lucide-react": "^0.577.0",
+    "pinia": "^2.1.7",
+    "vue": "^3.4.0",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@originjs/vite-plugin-federation": "^1.4.1",
+    "@vitejs/plugin-vue": "^5.0.0",
+    "postcss-color-replace": "^1.0.2",
+    "postcss-pxtorem": "^6.1.0",
+    "vite": "^5.0.0"
+  }
+}
