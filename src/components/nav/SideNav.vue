@@ -15,7 +15,7 @@
     <div class="sn-header">
       <div class="sn-logo">
         <div class="logo-gem">
-          <img :src="ui.logosvg()" alt="Integrated logo"/>
+          <!-- <img :src="ui.logosvg()" alt="Integrated logo"/> -->
         </div>
         <Transition name="fade-slide">
           <div v-if="!effectiveCollapsed" class="logo-text">
