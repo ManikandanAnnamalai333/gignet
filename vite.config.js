@@ -6,6 +6,7 @@ import colorReplace from 'postcss-color-replace' // New Import
 
 export default defineConfig({
   plugins: [vue()],
+  base:'/gignet/',
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
